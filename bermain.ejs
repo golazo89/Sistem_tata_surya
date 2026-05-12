@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tata Surya - Kuis Edukasi Berdasarkan Materi Lapisan Planet</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --space-blue: #0b3d91;
+      --space-light: #6d7db8;
+      --neon-blue: #00f2fe;
+      --neon-purple: #9d50bb;
+      --correct-green: #28a745;
+      --wrong-red: #dc3545;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 6rem 0;
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, rgba(11, 61, 145, 0.85), rgba(0, 0, 0, 0.9));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to right, #fff, #6d7db8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-explore {
+      padding: 0.8rem 2.5rem;
+      border-radius: 50px;
+      background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+      border: none;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    .quiz-section {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      padding: 4rem 0;
+      min-height: 100vh;
+    }
+
+    .section-title {
+      text-align: center;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .question-number {
+      color: var(--neon-blue);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .question-text {
+      color: white;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      padding: 12px 20px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option:hover:not(.disabled) {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(10px);
+    }
+
+    .quiz-option.correct {
+      background: var(--correct-green);
+      border-color: var(--correct-green);
+    }
+
+    .quiz-option.wrong {
+      background: var(--wrong-red);
+      border-color: var(--wrong-red);
+    }
+
+    .quiz-option.disabled {
+      pointer-events: none;
+      opacity: 0.8;
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.3);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .feedback-area {
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .feedback-area.show {
+      display: block;
+    }
+
+    .feedback-area.correct {
+      background: rgba(40, 167, 69, 0.3);
+      color: #90ff90;
+    }
+
+    .feedback-area.wrong {
+      background: rgba(220, 53, 69, 0.3);
+      color: #ff9090;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .nav-btn {
+      background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .progress-wrapper {
+      margin-top: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      height: 8px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+      border-radius: 10px;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .score-badge {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 12px 20px;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+      border: 1px solid var(--neon-blue);
+      font-family: 'Orbitron', monospace;
+    }
+
+    .score-badge i {
+      color: gold;
+      margin-right: 8px;
+    }
+
+    .result-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .result-modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .result-content {
+      background: linear-gradient(135deg, #0f2027, #203a43);
+      border-radius: 30px;
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      color: white;
+      border: 1px solid var(--neon-blue);
+    }
+
+    .result-score {
+      font-size: 3.5rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-restart {
+      background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .info-note {
+      text-align: center;
+      color: #aaa;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .quiz-card {
+        padding: 1.5rem;
+      }
+
+      .question-text {
+        font-size: 1rem;
+      }
+
+      .score-badge {
+        top: 10px;
+        right: 10px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="score-badge" id="scoreBadge">
+    <i class="bi bi-star-fill"></i> Skor: <span id="currentScore">0</span>
+  </div>
+
+  <section class="hero-section">
+    <div class="container hero-content">
+      <h1><i class="bi bi-stars"></i> Uji Pemahaman Tata Surya</h1>
+      <p class="lead">Soal-soal berikut diambil langsung dari materi lapisan planet & Matahari!</p>
+      <a href="#quiz-start" class="btn-explore" id="startQuizBtn">Mulai Kuis <i class="bi bi-arrow-down"></i></a>
+    </div>
+  </section>
+
+  <section id="quiz-start" class="quiz-section">
+    <div class="container">
+      <h2 class="section-title"><i class="bi bi-question-circle-fill"></i> Kuis Berdasarkan Materi</h2>
+      <div class="quiz-container" id="quizContainer"></div>
+      <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="info-note">
+        <i class="bi bi-info-circle"></i> Soal berdasarkan informasi dari diagram lapisan Matahari, planet-planet, dan
+        fakta-fakta unik tata surya
+      </div>
+    </div>
+  </section>
+
+  <div class="result-modal" id="resultModal">
+    <div class="result-content">
+      <i class="bi bi-trophy-fill" style="font-size: 3.5rem; color: #ffd700;"></i>
+      <h2 class="mt-3">Kuis Selesai!</h2>
+      <div class="result-score" id="finalScore">0</div>
+      <div class="result-message" id="resultMessage"></div>
+      <button class="btn-restart" id="restartBtn"><i class="bi bi-arrow-repeat"></i> Kerjakan Ulang</button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // DATA SOAL BERDASARKAN MATERI TATA SURYA DI ATAS
+    // (Diambil langsung dari konten program pertama: lapisan planet, suhu, fakta unik)
+    // ============================================================
+    const questionsData = [
+      {
+        text: "Matahari memiliki 6 lapisan. Di lapisan manakah terjadi fusi nuklir dengan suhu mencapai 15 juta °C?",
+        options: ["Fotosfer", "Zona Radiatif", "Inti (Core)", "Korona"],
+        correct: 2,
+        explanation: "💡 Inti Matahari adalah tempat fusi nuklir (hidrogen menjadi helium) dengan suhu 15 juta °C! Energi butuh 100.000 tahun untuk menembus zona radiatif."
+      },
+      {
+        text: "Lapisan Matahari yang tampak sebagai 'permukaan' dan memiliki suhu sekitar 5.500°C disebut?",
+        options: ["Kromosfer", "Fotosfer", "Zona Konvektif", "Korona"],
+        correct: 1,
+        explanation: "📸 Fotosfer adalah lapisan yang memancarkan cahaya tampak, sering disebut 'permukaan' Matahari."
+      },
+      {
+        text: "Planet manakah yang memiliki inti besi sebesar 85% radius planetnya, sehingga sangat padat?",
+        options: ["Mars", "Venus", "Bumi", "Merkurius"],
+        correct: 3,
+        explanation: "🪨 Merkurius memiliki inti besi raksasa (85% radius), menyebabkan medan magnet lemah namun kerapatan tinggi!"
+      },
+      {
+        text: "Planet Venus memiliki efek rumah kaca paling ekstrem. Berapa suhu permukaannya?",
+        options: ["212°C", "362°C", "462°C", "562°C"],
+        correct: 2,
+        explanation: "🔥 Suhu Venus mencapai 462°C! Lebih panas dari Merkurius karena atmosfer CO₂ tebal memerangkap panas."
+      },
+      {
+        text: "Lapisan Bumi manakah yang berupa besi-nikel CAIR dan bertanggung jawab menciptakan medan magnet Bumi?",
+        options: ["Inti Dalam", "Inti Luar", "Mantel", "Kerak"],
+        correct: 1,
+        explanation: "🌊 Inti Luar Bumi yang cair (besi-nikel) bergerak menciptakan medan magnet yang melindungi dari angin surya."
+      },
+      {
+        text: "Gunung tertinggi di tata surya (22 km), yaitu Olympus Mons, berada di planet?",
+        options: ["Bumi", "Venus", "Mars", "Merkurius"],
+        correct: 2,
+        explanation: "🏔️ Mars memiliki Olympus Mons, gunung tertinggi di tata surya (3x lebih tinggi dari Everest!)."
+      },
+      {
+        text: "Planet manakah yang memiliki lapisan 'Hidrogen Logam' yang menghasilkan medan magnet terkuat di tata surya (20x lebih kuat dari Bumi)?",
+        options: ["Saturnus", "Uranus", "Jupiter", "Neptunus"],
+        correct: 2,
+        explanation: "🪐 Jupiter memiliki hidrogen logam di lapisan dalamnya, menciptakan medan magnet raksasa!"
+      },
+      {
+        text: "Planet Saturnus memiliki massa jenis lebih ringan dari air. Berapa massa jenisnya?",
+        options: ["0.687 g/cm³", "0.987 g/cm³", "1.2 g/cm³", "0.5 g/cm³"],
+        correct: 0,
+        explanation: "💧 Saturnus bisa mengapung di air jika ada lautan cukup besar! Massa jenisnya 0.687 g/cm³ (air = 1 g/cm³)."
+      },
+      {
+        text: "Planet Uranus memiliki kemiringan sumbu 98°, menyebabkan fenomena apa?",
+        options: ["Tidak memiliki musim", "Berotasi terbalik", "Satu kutub menghadap Matahari 42 tahun, gelap 42 tahun", "Cincin vertikal"],
+        correct: 2,
+        explanation: "🌀 Kemiringan ekstrem Uranus membuat setiap kutub mendapat sinar Matahari terus menerus selama 42 tahun, lalu gelap 42 tahun!"
+      },
+      {
+        text: "Planet Neptunus memancarkan energi lebih banyak daripada yang diterima dari Matahari. Berapa kali lipat?",
+        options: ["1.6x", "2.6x", "3.6x", "4.6x"],
+        correct: 1,
+        explanation: "💨 Neptunus memancarkan 2.6x lebih banyak energi dari yang diterima, berasal dari panas internal sisa pembentukan planet."
+      },
+      {
+        text: "Lapisan atmosfer Venus yang sangat tebal terdiri dari 96% gas apa?",
+        options: ["Nitrogen", "Oksigen", "Karbon Dioksida (CO₂)", "Metana"],
+        correct: 2,
+        explanation: "🌫️ Atmosfer Venus 96% CO₂, menyebabkan tekanan 92 kali lipat Bumi dan efek rumah kaca tak terkendali."
+      },
+      {
+        text: "Lapisan manakah dari Bumi yang merupakan tempat tinggal manusia dan makhluk hidup?",
+        options: ["Mantel", "Inti Luar", "Kerak", "Inti Dalam"],
+        correct: 2,
+        explanation: "🌱 Kerak Bumi adalah lapisan tipis (5-70 km) tempat semua kehidupan berada."
+      },
+      {
+        text: "Planet manakah yang memiliki angin tercepat di tata surya, mencapai 2.100 km/jam?",
+        options: ["Jupiter", "Saturnus", "Uranus", "Neptunus"],
+        correct: 3,
+        explanation: "🌊 Neptunus memiliki angin tercepat di tata surya, dengan kecepatan hingga 2.100 km/jam!"
+      },
+      {
+        text: "Apa nama lapisan terluar Matahari yang suhunya mencapai 1 juta °C dan terlihat saat gerhana?",
+        options: ["Kromosfer", "Korona", "Fotosfer", "Zona Konvektif"],
+        correct: 1,
+        explanation: "👑 Korona adalah atmosfer luar Matahari dengan suhu sangat tinggi (1 juta °C), paradox karena lebih panas dari permukaannya!"
+      },
+      {
+        text: "Planet manakah yang dikenal dengan 'Bintik Merah Besar', badai raksasa yang telah berlangsung selama 300+ tahun?",
+        options: ["Saturnus", "Neptunus", "Jupiter", "Uranus"],
+        correct: 2,
+        explanation: "🔴 Bintik Merah Besar di Jupiter adalah badai antisiklon raksasa yang sudah ada sejak 300 tahun lalu!"
+      }
+    ];
+
+    // Batasi jadi 12 soal (ambil 12 pertama agar tidak terlalu panjang)
+    const questions = questionsData.slice(0, 12);
+    const totalQuestions = questions.length;
+
+    let currentIndex = 0;
+    let userAnswers = new Array(totalQuestions).fill(null);
+    let answered = new Array(totalQuestions).fill(false);
+    let score = 0;
+
+    // DOM Elements
+    const quizContainer = document.getElementById('quizContainer');
+    const progressFill = document.getElementById('progressFill');
+    const currentScoreSpan = document.getElementById('currentScore');
+    const resultModal = document.getElementById('resultModal');
+    const finalScoreSpan = document.getElementById('finalScore');
+    const resultMessageDiv = document.getElementById('resultMessage');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // Update skor di badge
+    function updateScoreDisplay() {
+      currentScoreSpan.textContent = score;
+    }
+
+    // Hitung ulang skor dari userAnswers
+    function recalcScore() {
+      let newScore = 0;
+      for (let i = 0; i < totalQuestions; i++) {
+        if (answered[i] && userAnswers[i] === questions[i].correct) {
+          newScore += 10;
+        }
+      }
+      score = newScore;
+      updateScoreDisplay();
+      return score;
+    }
+
+    // Update progress bar
+    function updateProgress() {
+      const answeredCount = answered.filter(a => a === true).length;
+      const percent = (answeredCount / totalQuestions) * 100;
+      progressFill.style.width = percent + '%';
+    }
+
+    // Render soal saat ini
+    function renderCurrentQuestion() {
+      if (!quizContainer) return;
+      const q = questions[currentIndex];
+      const isAnswered = answered[currentIndex];
+      const selectedIdx = userAnswers[currentIndex];
+
+      let optionsHtml = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      for (let i = 0; i < q.options.length; i++) {
+        let additionalClass = '';
+        if (isAnswered) {
+          if (i === q.correct) additionalClass = 'correct';
+          if (i === selectedIdx && i !== q.correct) additionalClass = 'wrong';
+        }
+        const checkedAttr = (isAnswered && selectedIdx === i) ? '✓ ' : '';
+        optionsHtml += `
+          <div class="quiz-option ${additionalClass} ${isAnswered ? 'disabled' : ''}" data-opt-index="${i}">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${checkedAttr}${q.options[i]}</span>
+          </div>
+        `;
+      }
+
+      let feedbackHtml = '';
+      let feedbackClass = '';
+      if (isAnswered) {
+        const isCorrect = (selectedIdx === q.correct);
+        feedbackClass = isCorrect ? 'correct' : 'wrong';
+        const correctAnswerText = q.options[q.correct];
+        feedbackHtml = isCorrect
+          ? `✅ <strong>Benar!</strong> ${q.explanation}`
+          : `❌ <strong>Salah!</strong> Jawaban benar: <strong>${correctAnswerText}</strong>. ${q.explanation}`;
+      }
+
+      const progressText = `Soal ${currentIndex + 1} dari ${totalQuestions}`;
+
+      const html = `
+        <div class="quiz-card">
+          <div class="question-number"><i class="bi bi-question-diamond-fill"></i> ${progressText}</div>
+          <div class="question-text">${q.text}</div>
+          <div class="options-list" id="optionsList">
+            ${optionsHtml}
+          </div>
+          <div class="feedback-area ${feedbackClass}" id="feedbackArea">
+            ${feedbackHtml}
+          </div>
+          <div class="nav-buttons">
+            <button class="nav-btn" id="prevQuestionBtn" ${currentIndex === 0 ? 'disabled' : ''}>
+              <i class="bi bi-chevron-left"></i> Sebelumnya
+            </button>
+            <button class="nav-btn" id="nextQuestionBtn">
+              ${currentIndex === totalQuestions - 1 ? 'Selesai' : 'Selanjutnya'} <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      quizContainer.innerHTML = html;
+
+      // Event listener untuk opsi jawaban
+      if (!isAnswered) {
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.addEventListener('click', (e) => {
+            if (answered[currentIndex]) return;
+            const selectedOpt = parseInt(opt.dataset.optIndex);
+            answerQuestion(currentIndex, selectedOpt);
+          });
+        });
+      }
+
+      // Event listener navigasi
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (!answered[currentIndex] && currentIndex < totalQuestions) {
+            // Belum dijawab, kasih peringatan
+            const feedbackDiv = document.getElementById('feedbackArea');
+            if (feedbackDiv) {
+              feedbackDiv.innerHTML = '⚠️ <strong>Pilih jawaban dulu!</strong> Klik salah satu opsi di atas.';
+              feedbackDiv.classList.add('show', 'wrong');
+              setTimeout(() => {
+                if (feedbackDiv && !answered[currentIndex]) {
+                  feedbackDiv.classList.remove('show');
+                }
+              }, 2000);
+            }
+            return;
+          }
+
+          if (currentIndex === totalQuestions - 1) {
+            // Cek apakah semua sudah terjawab
+            const allAnswered = answered.every(a => a === true);
+            if (allAnswered) {
+              showResult();
+            } else {
+              alert(`Masih ada ${answered.filter(a => a === false).length} soal belum dijawab! Selesaikan semua soal terlebih dahulu.`);
+            }
+          } else {
+            if (currentIndex < totalQuestions - 1) {
+              currentIndex++;
+              renderCurrentQuestion();
+            }
+          }
+        });
+      }
+    }
+
+    // Fungsi menjawab soal
+    function answerQuestion(questionIdx, selectedOpt) {
+      if (answered[questionIdx]) return;
+
+      const isCorrect = (selectedOpt === questions[questionIdx].correct);
+      userAnswers[questionIdx] = selectedOpt;
+      answered[questionIdx] = true;
+
+      // Update skor
+      if (isCorrect) {
+        score += 10;
+      } else {
+        // skor tetap
+      }
+      updateScoreDisplay();
+      updateProgress();
+
+      // Render ulang soal yang sama untuk menunjukkan feedback
+      renderCurrentQuestion();
+
+      // Auto lanjut ke soal berikutnya setelah 1.2 detik jika belum selesai
+      setTimeout(() => {
+        const allAnsweredNow = answered.every(a => a === true);
+        if (allAnsweredNow) {
+          showResult();
+        } else if (questionIdx === currentIndex && currentIndex < totalQuestions - 1) {
+          currentIndex++;
+          renderCurrentQuestion();
+        }
+      }, 1200);
+    }
+
+    // Menampilkan modal hasil
+    function showResult() {
+      recalcScore();
+      finalScoreSpan.textContent = score;
+      const maxScore = totalQuestions * 10;
+      let message = '';
+      if (score === maxScore) {
+        message = '🎉🌌 Sempurna! Kamu benar-benar menguasai materi tata surya! 🚀✨';
+      } else if (score >= 80) {
+        message = '👍 Hebat! Pengetahuanmu tentang lapisan planet sangat baik!';
+      } else if (score >= 60) {
+        message = '📚 Cukup bagus! Pelajari lagi fakta-fakta uniknya ya!';
+      } else {
+        message = '🌟 Semangat! Coba pelajari kembali diagram lapisan Matahari dan planet-planet.';
+      }
+      resultMessageDiv.innerHTML = message;
+      resultModal.classList.add('show');
+    }
+
+    // Reset semua
+    function resetQuiz() {
+      currentIndex = 0;
+      userAnswers = new Array(totalQuestions).fill(null);
+      answered = new Array(totalQuestions).fill(false);
+      score = 0;
+      updateScoreDisplay();
+      updateProgress();
+      renderCurrentQuestion();
+      resultModal.classList.remove('show');
+    }
+
+    // Event listener restart
+    if (restartBtn) {
+      restartBtn.addEventListener('click', resetQuiz);
+    }
+
+    // Modal click outside
+    if (resultModal) {
+      resultModal.addEventListener('click', (e) => {
+        if (e.target === resultModal) {
+          resultModal.classList.remove('show');
+        }
+      });
+    }
+
+    // Tombol start di hero
+    const startBtn = document.getElementById('startQuizBtn');
+    if (startBtn) {
+      startBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        resetQuiz();
+        document.getElementById('quiz-start')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Inisialisasi awal
+    resetQuiz();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tata Surya - Lapisan Planet Lengkap dengan Penjelasan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --space-dark: #0b3d91;
+      --neon-blue: #00f2fe;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .planet-card {
+      transition: all 0.3s;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: none;
+    }
+
+    .planet-img {
+      height: 200px;
+      object-fit: contain;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+
+    /* ============ DIAGRAM LAPISAN DENGAN GARIS & PENJELASAN ============ */
+    .layer-diagram {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .diagram-title {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      text-align: center;
+      border-bottom: 2px solid #667eea;
+      display: inline-block;
+      width: 100%;
+      padding-bottom: 10px;
+    }
+
+    /* Container untuk diagram dengan legend */
+    .diagram-with-labels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .diagram-visual {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 10px auto;
+    }
+
+    /* Legend panel */
+    .legend-panel {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 10px;
+      transition: all 0.3s;
+      cursor: pointer;
+      color: white;
+    }
+
+    .legend-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(5px);
+    }
+
+    .legend-color {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .legend-text {
+      flex: 1;
+    }
+
+    .legend-text strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .legend-text small {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* Diagram Lingkaran Berlapis */
+    .circle-layer-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto;
+    }
+
+    .layer-circle {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .layer-circle:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    /* Garis penghubung (connector line) */
+    .connector-line {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      height: 2px;
+      transform-origin: left center;
+      z-index: 10;
+    }
+
+    .connector-label {
+      position: absolute;
+      background: #667eea;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      white-space: nowrap;
+      z-index: 11;
+      font-weight: bold;
+    }
+
+    /* Animasi berdenyut */
+    @keyframes pulse-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .pulse-animation {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Diagram Batang Vertikal */
+    .vertical-layers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .vertical-layer {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      margin: 4px 0;
+      border-radius: 10px;
+      color: white;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .vertical-layer:hover {
+      transform: translateX(10px);
+      filter: brightness(1.1);
+    }
+
+    .vertical-layer .layer-desc {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    /* Diagram planet gas */
+    .gas-giant-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .gas-layer {
+      width: 110px;
+      padding: 15px 5px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .gas-layer:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    .gas-layer .gas-func {
+      font-size: 10px;
+      opacity: 0.8;
+      margin-top: 5px;
+    }
+
+    /* Animasi umum */
+    .rotating-planet {
+      animation: slowRotate 20s linear infinite;
+    }
+
+    @keyframes slowRotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fact-item {
+      border-left: 3px solid var(--space-dark);
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+
+    .fact-item:hover {
+      background-color: #f0f8ff;
+      transform: translateX(5px);
+    }
+
+    .control-panel {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 30px;
+      padding: 10px 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+    }
+
+    .animate-btn {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      border-radius: 20px;
+      padding: 5px 15px;
+      transition: all 0.3s;
+    }
+
+    .animate-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .list-group-item.active {
+      background: linear-gradient(45deg, var(--space-dark), var(--neon-blue));
+      border-color: transparent;
+      font-weight: bold;
+    }
+
+    .caption-text {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .badge-function {
+      background: #667eea;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 15px;
+      font-size: 10px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero-section text-center">
+    <div class="container position-relative">
+      <h1 class="display-4 fw-bold mb-4">🌌 Sistem Tata Surya</h1>
+      <p class="lead mb-0">Eksplorasi lengkap 8 planet + Matahari dengan ilustrasi lapisan & penjelasan fungsi</p>
+       </div>
+  </section>
+
+  <div class="control-panel">
+    <button class="animate-btn" id="animateAllBtn"><i class="bi bi-play-fill"></i> Animasi Semua Lapisan</button>
+    <button class="animate-btn" id="stopAnimationsBtn"><i class="bi bi-stop-fill"></i> Reset</button>
+  </div>
+
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card mb-4 planet-card">
+          <div class="card-header bg-primary text-white fw-bold">
+            <i class="bi bi-stars me-2"></i>Daftar Planet & Matahari
+          </div>
+          <div class="list-group list-group-flush" id="planet-tabs" role="tablist">
+            <button class="list-group-item list-group-item-action active" id="sun-tab" data-bs-toggle="pill"
+              data-bs-target="#sun" type="button"> Matahari</button>
+            <button class="list-group-item list-group-item-action" id="mercury-tab" data-bs-toggle="pill"
+              data-bs-target="#mercury" type="button">Merkurius</button>
+            <button class="list-group-item list-group-item-action" id="venus-tab" data-bs-toggle="pill"
+              data-bs-target="#venus" type="button"> Venus</button>
+            <button class="list-group-item list-group-item-action" id="earth-tab" data-bs-toggle="pill"
+              data-bs-target="#earth" type="button"> Bumi</button>
+            <button class="list-group-item list-group-item-action" id="mars-tab" data-bs-toggle="pill"
+              data-bs-target="#mars" type="button"> Mars</button>
+            <button class="list-group-item list-group-item-action" id="jupiter-tab" data-bs-toggle="pill"
+              data-bs-target="#jupiter" type="button"> Jupiter</button>
+            <button class="list-group-item list-group-item-action" id="saturn-tab" data-bs-toggle="pill"
+              data-bs-target="#saturn" type="button"> Saturnus</button>
+            <button class="list-group-item list-group-item-action" id="uranus-tab" data-bs-toggle="pill"
+              data-bs-target="#uranus" type="button"> Uranus</button>
+            <button class="list-group-item list-group-item-action" id="neptune-tab" data-bs-toggle="pill"
+              data-bs-target="#neptune" type="button"> Neptunus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+        <div class="tab-content" id="planet-tabContent">
+
+          <!-- MATAHARI dengan PENJELASAN LAPISAN -->
+          <div class="tab-pane fade show active" id="sun" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/sun-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Matahari"></div>
+              <div class="col-md-8">
+                <h2 class="fw-bold mb-3">Matahari </h2>
+                <p class="lead">Bintang pusat tata surya, sumber energi utama bagi seluruh planet.</p>
+                <div class="d-flex flex-wrap gap-2"><span class="badge bg-primary">Bintang</span><span
+                    class="badge bg-success">Suhu Inti: 15 juta °C</span><span class="badge bg-warning text-dark">Usia:
+                    4.6 Miliar Tahun</span></div>
+              </div>
+            </div>
+
+            <h4 class="fw-bold"><i class="bi bi-diagram-3"></i> 6 Lapisan Matahari & Fungsinya</h4>
+            <div class="layer-diagram">
+              <div class="diagram-title">🌞 Struktur Lapisan Matahari (dari dalam ke luar)</div>
+              <div class="diagram-with-labels">
+                <div class="diagram-visual">
+                  <div class="circle-layer-container">
+                    <div class="layer-circle pulse-animation"
+                      style="width: 55px; height: 55px; background: radial-gradient(circle, #ff4500, #ff2200); z-index: 6; color: white; font-size: 8px; font-weight: bold; text-align: center; flex-direction: column;">
+                      Inti<br><span style="font-size: 7px;">15jt°C</span></div>
+                    <div class="layer-circle"
+                      style="width: 95px; height: 95px; background: rgba(255, 100, 0, 0.8); z-index: 5; border: 2px solid #ffa500;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 135px; height: 135px; background: rgba(255, 140, 0, 0.6); z-index: 4; border: 2px solid #ffb347;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 175px; height: 175px; background: rgba(255, 180, 0, 0.5); z-index: 3; border: 2px solid #ffcc66;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 215px; height: 215px; background: rgba(255, 200, 50, 0.35); z-index: 2; border: 2px solid #ffdd99;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 260px; height: 260px; background: rgba(255, 220, 100, 0.2); z-index: 1; border: 2px solid #ffeecc;">
+                    </div>
+                  </div>
+                </div>
+                <div class="legend-panel">
+                  <div class="legend-item" data-layer="inti">
+                    <div class="legend-color" style="background: #ff2200;"></div>
+                    <div class="legend-text"><strong>🔥 Inti (Core)</strong><small>Tempat fusi nuklir, suhu 15 juta
+                        °C</small></div>
+                  </div>
+                  <div class="legend-item" data-layer="radiatif">
+                    <div class="legend-color" style="background: #ff6600;"></div>
+                    <div class="legend-text"><strong>☢️ Zona Radiatif</strong><small>Energi merambat sebagai foton
+                        (butuh 100.000 tahun!)</small></div>
+                  </div>
+                  <div class="legend-item" data-layer="konvektif">
+                    <div class="legend-color" style="background: #ffa500;"></div>
+                    <div class="legend-text"><strong>🌊 Zona Konvektif</strong><small>Gas panas naik, gas dingin turun
+                        (arus konveksi)</small></div>
+                  </div>
+                  <div class="legend-item" data-layer="fotosfer">
+                    <div class="legend-color" style="background: #ffcc66;"></div>
+                    <div class="legend-text"><strong>📸 Fotosfer</strong><small>"Permukaan" Matahari yang tampak, suhu
+                        5.500°C</small></div>
+                  </div>
+                  <div class="legend-item" data-layer="kromosfer">
+                    <div class="legend-color" style="background: #ffdd99;"></div>
+                    <div class="legend-text"><strong>🔴 Kromosfer</strong><small>Lapisan merah tipis, terlihat saat
+                        gerhana</small></div>
+                  </div>
+                  <div class="legend-item" data-layer="korona">
+                    <div class="legend-color" style="background: #ffeecc;"></div>
+                    <div class="legend-text"><strong>👑 Korona</strong><small>Atmosfer luar, suhu mencapai 1 juta
+                        °C!</small></div>
+                  </div>
+                </div>
+              </div>
+              <p class="caption-text"><i class="bi bi-info-circle"></i> Energi Matahari dihasilkan di INTI melalui fusi
+                nuklir, lalu merambat keluar melalui lapisan-lapisan hingga mencapai Bumi dalam 8 menit.</p>
+            </div>
+          </div>
+
+          <!-- MERKURIUS -->
+          <div class="tab-pane fade" id="mercury" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/mercury-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Merkurius"></div>
+              <div class="col-md-8">
+                <h2>Merkurius </h2>
+                <p>Planet terkecil, perbedaan suhu ekstrem (-173°C sampai 427°C)</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🪨 Struktur Merkurius</div>
+              <div class="diagram-with-labels">
+                <div class="diagram-visual">
+                  <div class="circle-layer-container">
+                    <div class="layer-circle pulse-animation"
+                      style="width: 180px; height: 180px; background: radial-gradient(circle, #b87333, #8B4513); z-index: 3; color: white; display: flex; flex-direction: column;">
+                      Inti Besi<br><span style="font-size: 9px;">85% radius planet!</span></div>
+                    <div class="layer-circle"
+                      style="width: 230px; height: 230px; background: rgba(160, 100, 60, 0.4); z-index: 2; border: 2px dashed #cd7f32;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 260px; height: 260px; background: rgba(120, 80, 50, 0.2); z-index: 1; border: 2px dotted #a0522d;">
+                    </div>
+                  </div>
+                </div>
+                <div class="legend-panel">
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #b87333;"></div>
+                    <div class="legend-text"><strong>🔩 Inti Besi (85% radius)</strong><small>Menghasilkan medan magnet
+                        lemah, sangat padat</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #cd7f32;"></div>
+                    <div class="legend-text"><strong>🧱 Mantel Silikat</strong><small>Lapisan batuan setebal 500-700
+                        km</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #a0522d;"></div>
+                    <div class="legend-text"><strong>🗻 Kerak Tipis</strong><small>Penuh kawah tabrakan meteorit</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VENUS -->
+          <div class="tab-pane fade" id="venus" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/venus-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Venus"></div>
+              <div class="col-md-8">
+                <h2>Venus </h2>
+                <p>Atmosfer CO₂ tebal, efek rumah kaca terparah di tata surya!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🔥 Lapisan Atmosfer Venus</div>
+              <div class="vertical-layers">
+                <div class="vertical-layer float-animation" style="background: #6c757d;"><strong>🌤️ Awan Atas</strong>
+                  <div class="layer-desc">Ketinggian 70 km, suhu -40°C, angin 300 km/jam</div>
+                </div>
+                <div class="vertical-layer" style="background: #ffc107; color: black;"><strong>☁️ Awan Asam
+                    Sulfat</strong>
+                  <div class="layer-desc">Tebal 20 km, memantulkan 75% sinar matahari</div>
+                </div>
+                <div class="vertical-layer" style="background: #fd7e14;"><strong>🌫️ Lapisan CO₂ Tebal</strong>
+                  <div class="layer-desc">Karbon dioksida 96%, tekanan 92x Bumi</div>
+                </div>
+                <div class="vertical-layer pulse-animation" style="background: #dc3545;"><strong>🔥 Permukaan
+                    Venus</strong>
+                  <div class="layer-desc">Suhu 462°C (lebih panas dari Merkurius!), tekanan 92 bar</div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Efek rumah kaca tak terkendali: panas matahari terperangkap oleh CO₂, membuat
+                Venus lebih panas dari Merkurius meski lebih jauh dari Matahari!</p>
+            </div>
+          </div>
+
+          <!-- BUMI -->
+          <div class="tab-pane fade" id="earth" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/earth-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Bumi"></div>
+              <div class="col-md-8">
+                <h2>Bumi </h2>
+                <p>Satu-satunya planet dengan kehidupan, 70% ditutupi air!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🌍 4 Lapisan Bumi & Fungsinya</div>
+              <div class="diagram-with-labels">
+                <div class="diagram-visual">
+                  <div class="circle-layer-container">
+                    <div class="layer-circle pulse-animation"
+                      style="width: 55px; height: 55px; background: radial-gradient(circle, #ff4444, #cc0000); z-index: 4; color: white; font-size: 8px;">
+                      Inti Dalam<br>5.200°C</div>
+                    <div class="layer-circle"
+                      style="width: 110px; height: 110px; background: rgba(255, 100, 0, 0.7); z-index: 3; border: 2px solid #ff6b35;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 180px; height: 180px; background: rgba(255, 140, 0, 0.5); z-index: 2; border: 2px solid #ff8c42;">
+                    </div>
+                    <div class="layer-circle"
+                      style="width: 250px; height: 250px; background: rgba(70, 130, 200, 0.25); z-index: 1; border: 2px solid #4682b4;">
+                    </div>
+                  </div>
+                </div>
+                <div class="legend-panel">
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #ff2200;"></div>
+                    <div class="legend-text"><strong>🔥 Inti Dalam (Inner Core)</strong><small>Besi-nikel PADAT, suhu
+                        5.200°C</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #ff6600;"></div>
+                    <div class="legend-text"><strong>🌊 Inti Luar (Outer Core)</strong><small>Besi-nikel CAIR,
+                        menciptakan medan magnet Bumi</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #ffa500;"></div>
+                    <div class="legend-text"><strong>🧪 Mantel (Mantle)</strong><small>Batuan panas (1.000-3.700°C),
+                        arus konveksi penyebab gempa & vulkanik</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #4682b4;"></div>
+                    <div class="legend-text"><strong>🌱 Kerak (Crust)</strong><small>Lapisan tipis (5-70 km), tempat
+                        tinggal manusia, hewan, dan tumbuhan</small></div>
+                  </div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Medan magnet Bumi terbentuk dari pergerakan inti luar yang cair. Ini melindungi
+                kita dari angin surya berbahaya!</p>
+            </div>
+          </div>
+
+          <!-- MARS -->
+          <div class="tab-pane fade" id="mars" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/mars-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Mars"></div>
+              <div class="col-md-8">
+                <h2>Mars </h2>
+                <p>Planet Merah, target eksplorasi manusia berikutnya!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🔴 Struktur Mars</div>
+              <div class="diagram-with-labels">
+                <div class="diagram-visual">
+                  <div class="circle-layer-container">
+                    <div class="layer-circle"
+                      style="width: 100px; height: 100px; background: radial-gradient(circle, #8B4513, #A0522D); z-index: 3; color: white; font-size: 9px;">
+                      Inti Besi-Cair</div>
+                    <div class="layer-circle"
+                      style="width: 170px; height: 170px; background: rgba(160, 100, 60, 0.4); z-index: 2;"></div>
+                    <div class="layer-circle"
+                      style="width: 240px; height: 240px; background: rgba(180, 80, 40, 0.2); z-index: 1;"></div>
+                  </div>
+                </div>
+                <div class="legend-panel">
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #8B4513;"></div>
+                    <div class="legend-text"><strong>⚙️ Inti Besi-Cair</strong><small>Diameter ~3.600 km, medan magnet
+                        lemah</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #cd7f32;"></div>
+                    <div class="legend-text"><strong>🧱 Mantel Silikat</strong><small>Batuan semi-cair, sudah tidak
+                        aktif</small></div>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color" style="background: #a0522d;"></div>
+                    <div class="legend-text"><strong>🏔️ Kerak Tebal</strong><small>Rumah bagi gunung Olympus Mons (22
+                        km - tertinggi di tata surya!)</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUPITER -->
+          <div class="tab-pane fade" id="jupiter" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/jupiter-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Jupiter"></div>
+              <div class="col-md-8">
+                <h2>Jupiter </h2>
+                <p>Raksasa Gas, planet terbesar dengan Bintik Merah Raksasa!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🪐 Lapisan Jupiter</div>
+              <div class="gas-giant-diagram">
+                <div class="gas-layer pulse-animation" style="background: #8B4513;"><span>💎 Inti Batuan</span>
+                  <div class="gas-func">Suhu 24.000°C, tekanan 100 juta bar</div>
+                </div>
+                <div class="gas-layer" style="background: #D2691E;"><span>🧪 Hidrogen Logam</span>
+                  <div class="gas-func">Konduktif listrik, menciptakan medan magnet raksasa</div>
+                </div>
+                <div class="gas-layer" style="background: #F4A460;"><span>🌫️ Hidrogen Cair</span>
+                  <div class="gas-func">Transisi antara logam dan gas</div>
+                </div>
+                <div class="gas-layer" style="background: #FFD700; color: black;"><span>☁️ Atmosfer H₂-He</span>
+                  <div class="gas-func">Awan amonia, Bintik Merah Besar (badai 300+ tahun)</div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Jupiter memiliki medan magnet terkuat di tata surya (20x lebih kuat dari Bumi!)
+                berkat lapisan hidrogen logamnya.</p>
+            </div>
+          </div>
+
+          <!-- SATURNUS -->
+          <div class="tab-pane fade" id="saturn" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/saturn-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Saturnus"></div>
+              <div class="col-md-8">
+                <h2>Saturnus</h2>
+                <p>Planet dengan cincin terindah dan massa jenis lebih ringan dari air!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">💍 Saturnus + Cincin</div>
+              <div class="gas-giant-diagram">
+                <div class="gas-layer" style="background: #8B4513;"><span>💠 Inti Padat</span>
+                  <div class="gas-func">Batuan & es, suhu 11.700°C</div>
+                </div>
+                <div class="gas-layer" style="background: #D2691E;"><span>🧪 Hidrogen Logam</span>
+                  <div class="gas-func">Menghasilkan medan magnet</div>
+                </div>
+                <div class="gas-layer" style="background: #FFD700; color: black;"><span>💍 Cincin Es</span>
+                  <div class="gas-func">Terbuat dari es & batuan, ketebalan hanya 10 meter!</div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Saturnus bisa mengapung di air jika ada lautan cukup besar karena massa
+                jenisnya 0.687 g/cm³ (lebih ringan dari air)!</p>
+            </div>
+          </div>
+
+          <!-- URANUS -->
+          <div class="tab-pane fade" id="uranus" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/uranus-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Uranus"></div>
+              <div class="col-md-8">
+                <h2>Uranus</h2>
+                <p>Planet dengan kemiringan sumbu 98°, berotasi "menggelinding"!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🌀 Struktur Uranus (Raksasa Es)</div>
+              <div class="gas-giant-diagram">
+                <div class="gas-layer" style="background: #2F4F4F;"><span>⛰️ Inti Batuan</span>
+                  <div class="gas-func">Batu & besi, suhu 4.700°C</div>
+                </div>
+                <div class="gas-layer" style="background: #00CED1;"><span>🧊 Mantel Es</span>
+                  <div class="gas-func">Air, amonia, metana dalam bentuk superkritis</div>
+                </div>
+                <div class="gas-layer" style="background: #87CEEB; color: black;"><span>🌬️ Atmosfer H₂-He</span>
+                  <div class="gas-func">Warna hijau-biru karena metana, suhu -224°C (terdingin!)</div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Kemiringan sumbu Uranus membuat satu kutub menghadap Matahari selama 42 tahun,
+                lalu gelap 42 tahun berikutnya!</p>
+            </div>
+          </div>
+
+          <!-- NEPTUNUS -->
+          <div class="tab-pane fade" id="neptune" role="tabpanel">
+            <div class="row mb-4">
+              <div class="col-md-4"><img src="https://space-facts.com/wp-content/uploads/neptune-transparent.png"
+                  class="planet-img w-100 rotating-planet" alt="Neptunus"></div>
+              <div class="col-md-8">
+                <h2>Neptunus </h2>
+                <p>Angin tercepat di tata surya (2.100 km/jam)!</p>
+              </div>
+            </div>
+            <div class="layer-diagram">
+              <div class="diagram-title">🌊 Neptunus</div>
+              <div class="gas-giant-diagram">
+                <div class="gas-layer" style="background: #1a3a4a;"><span>💎 Inti Batuan</span>
+                  <div class="gas-func">Massa 1.2x Bumi</div>
+                </div>
+                <div class="gas-layer" style="background: #2E8B57;"><span>🧊 Mantel Es</span>
+                  <div class="gas-func">Air, amonia, metana</div>
+                </div>
+                <div class="gas-layer pulse-animation" style="background: #4169E1;"><span>💨 Atmosfer Aktif</span>
+                  <div class="gas-func">Angin 2.100 km/jam, Badai Gelap Besar, menghasilkan panas internal sendiri!
+                  </div>
+                </div>
+              </div>
+              <p class="caption-text">💡 Neptunus memancarkan 2.6x lebih banyak energi daripada yang diterima dari
+                Matahari (panas internal sisa pembentukan planet)!</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function animateAllLayers() {
+      document.querySelectorAll('.layer-circle, .vertical-layer, .gas-layer, .legend-item').forEach((el, i) => {
+        el.style.transform = 'scale(1.03)';
+        setTimeout(() => el.style.transform = '', 400);
+      });
+    }
+    function stopAllAnimations() {
+      document.querySelectorAll('.layer-circle, .vertical-layer, .gas-layer, .legend-item').forEach(el => el.style.transform = '');
+    }
+    document.getElementById('animateAllBtn').addEventListener('click', animateAllLayers);
+    document.getElementById('stopAnimationsBtn').addEventListener('click', stopAllAnimations);
+    setTimeout(animateAllLayers, 500);
+
+    // Simpan tab terakhir
+    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(btn => {
+      btn.addEventListener('click', () => localStorage.setItem('lastPlanetTab', btn.id));
+    });
+    const lastTab = localStorage.getItem('lastPlanetTab');
+    if (lastTab) document.querySelector(`#${lastTab}`)?.click();
+  </script>
+</body>
+
+</html>
